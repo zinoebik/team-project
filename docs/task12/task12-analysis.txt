@@ -1,0 +1,24 @@
+Sample=suspicious-sample.exe
+Type=PE32+ x86-64 executable
+Format=PE64
+EntryPoint=0x0000000140001490
+Size=62414 bytes
+SHA256=92832A113C1024715919498AF3C6AC9065861686D0FDA5E02AA0E1B26CF1E802
+
+Imported DLLs:
+ADVAPI32.dll: RegCloseKey, RegOpenKeyExA
+KERNEL32.dll: CloseHandle, CreateFileA, WriteFile
+WINHTTP.dll: WinHttpCloseHandle, WinHttpOpen
+UCRT: api-ms-win-crt-environment, heap, locale, math, private, runtime, stdio, string
+libstdc++-6.dll
+
+Marker strings:
+network.example.invalid
+Software\ByteAI\StaticAnalysis
+C:\Temp\byteai-static-analysis.txt
+static analysis marker
+Safe static-analysis marker. No network activity.
+
+Static call-flow note:
+main prints marker strings and does not call networkMarkers, registryMarkers, or filesystemMarkers.
+The sample was not executed.

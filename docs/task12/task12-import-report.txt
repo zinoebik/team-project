@@ -1,0 +1,19 @@
+Тип: PE32+ x86-64
+Формат: PE64
+Точка входа: 0x0000000140001490
+SHA-256: 92832A113C1024715919498AF3C6AC9065861686D0FDA5E02AA0E1B26CF1E802
+
+Импортированные DLL и функции:
+ADVAPI32.dll: RegOpenKeyExA, RegCloseKey
+KERNEL32.dll: CreateFileA, WriteFile, CloseHandle
+WINHTTP.dll: WinHttpOpen, WinHttpCloseHandle
+
+Строковые маркеры:
+network.example.invalid
+Software\ByteAI\StaticAnalysis
+C:\Temp\byteai-static-analysis.txt
+Safe static-analysis marker. No network activity.
+WinHttpOpen
+RegOpenKeyExA
+CreateFileA
+WriteFile
