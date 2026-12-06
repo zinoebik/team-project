@@ -1,24 +1,25 @@
-Sample=suspicious-sample.exe
-Type=PE32+ x86-64 executable
-Format=PE64
-EntryPoint=0x0000000140001490
+Input=samples/task12/suspicious-sample.exe
+Static-only parser=tools/inspect_task12_pe.py
+PE=PE32+ x86-64, machine=0x8664
+EntryPointVA=0x0000000140001490
 Size=62414 bytes
 SHA256=92832A113C1024715919498AF3C6AC9065861686D0FDA5E02AA0E1B26CF1E802
+ASCII string count (length >= 4)=1598
+Trailing spaces in the extracted strings file are rendered as literal \x20.
 
-Imported DLLs:
-ADVAPI32.dll: RegCloseKey, RegOpenKeyExA
-KERNEL32.dll: CloseHandle, CreateFileA, WriteFile
-WINHTTP.dll: WinHttpCloseHandle, WinHttpOpen
-UCRT: api-ms-win-crt-environment, heap, locale, math, private, runtime, stdio, string
-libstdc++-6.dll
-
-Marker strings:
+Selected strings present in the PE:
 network.example.invalid
 Software\ByteAI\StaticAnalysis
 C:\Temp\byteai-static-analysis.txt
-static analysis marker
 Safe static-analysis marker. No network activity.
 
-Static call-flow note:
-main prints marker strings and does not call networkMarkers, registryMarkers, or filesystemMarkers.
-The sample was not executed.
+The exact ASCII string "static analysis marker" is present in the provided
+source but was not found in the PE. The source-to-binary build relationship
+is therefore unverified.
+
+Imports include ADVAPI32.dll, KERNEL32.dll, WINHTTP.dll, UCRT API-set DLLs,
+and libstdc++-6.dll. See task12-import-report.txt for the full import table.
+Imports and strings do not prove that the corresponding code executes.
+
+The PE was read as data only and was not executed. No sandbox/isolation
+claim is made for this static inspection.
