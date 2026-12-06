@@ -1,19 +1,69 @@
-Тип: PE32+ x86-64
-Формат: PE64
-Точка входа: 0x0000000140001490
-SHA-256: 92832A113C1024715919498AF3C6AC9065861686D0FDA5E02AA0E1B26CF1E802
+Input=samples/task12/suspicious-sample.exe
+SHA256=92832A113C1024715919498AF3C6AC9065861686D0FDA5E02AA0E1B26CF1E802
+Method=PE import-directory parsing with Python standard library; no execution
 
-Импортированные DLL и функции:
-ADVAPI32.dll: RegOpenKeyExA, RegCloseKey
-KERNEL32.dll: CreateFileA, WriteFile, CloseHandle
-WINHTTP.dll: WinHttpOpen, WinHttpCloseHandle
+ADVAPI32.dll:
+  RegCloseKey
+  RegOpenKeyExA
 
-Строковые маркеры:
-network.example.invalid
-Software\ByteAI\StaticAnalysis
-C:\Temp\byteai-static-analysis.txt
-Safe static-analysis marker. No network activity.
-WinHttpOpen
-RegOpenKeyExA
-CreateFileA
-WriteFile
+KERNEL32.dll:
+  CloseHandle
+  CreateFileA
+  GetLastError
+  SetUnhandledExceptionFilter
+  Sleep
+  VirtualProtect
+  VirtualQuery
+  WriteFile
+
+WINHTTP.dll:
+  WinHttpCloseHandle
+  WinHttpOpen
+
+api-ms-win-crt-environment-l1-1-0.dll:
+  __p__environ
+api-ms-win-crt-heap-l1-1-0.dll:
+  _set_new_mode
+  malloc
+api-ms-win-crt-locale-l1-1-0.dll:
+  _configthreadlocale
+api-ms-win-crt-math-l1-1-0.dll:
+  __setusermatherr
+api-ms-win-crt-private-l1-1-0.dll:
+  memcpy
+api-ms-win-crt-runtime-l1-1-0.dll:
+  __p___argc
+  __p___argv
+  _cexit
+  _configure_narrow_argv
+  _crt_atexit
+  _exit
+  _fpreset
+  _initialize_narrow_environment
+  _seh_filter_exe
+  _initterm
+  _initterm_e
+  _set_app_type
+  _set_invalid_parameter_handler
+  abort
+  exit
+api-ms-win-crt-stdio-l1-1-0.dll:
+  __acrt_iob_func
+  __p__commode
+  __p__fmode
+  __stdio_common_vfprintf
+  fflush
+  setvbuf
+api-ms-win-crt-string-l1-1-0.dll:
+  strlen
+
+libstdc++-6.dll:
+  _ZNSolsEPFRSoS_E
+  _ZSt4cout
+  _ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_
+  _ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc
+
+Static-analysis note:
+The import table shows APIs available to the image, not which functions are
+called. In particular, WinHttpOpen/WinHttpCloseHandle are imported, but no
+HTTP request-sending import appears in this table. The PE was not executed.
